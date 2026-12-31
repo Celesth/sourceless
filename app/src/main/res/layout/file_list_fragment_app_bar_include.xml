@@ -10,7 +10,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <!-- app:statusBarBackground is broken when scrolling. -->
-    <me.zhanghai.android.files.ui.CoordinatorAppBarLayout
+    <moe.sourceles.ui.CoordinatorAppBarLayout
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             app:layout_scrollFlags="@integer/file_list_toolbar_scroll_flags">
 
-            <me.zhanghai.android.files.ui.CrossfadeSubtitleToolbar
+            <moe.sourceles.ui.CrossfadeSubtitleToolbar
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?actionBarSize"
@@ -36,7 +36,7 @@
                 app:subtitleTextAppearance="@style/TextAppearance.MaterialFiles.ToolbarSubtitle"
                 app:titleTextAppearance="@style/TextAppearance.MaterialFiles.ToolbarTitle" />
 
-            <me.zhanghai.android.files.ui.OverlayToolbar
+            <moe.sourceles.ui.OverlayToolbar
                 android:id="@+id/overlayToolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?actionBarSize"
@@ -48,11 +48,11 @@
                 app:popupTheme="?actionBarPopupTheme" />
         </FrameLayout>
 
-        <me.zhanghai.android.files.filelist.BreadcrumbLayout
+        <moe.sourceles.filelist.BreadcrumbLayout
             android:id="@+id/breadcrumbLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingStart="@dimen/content_start_margin_minus_12dp"
             android:paddingEnd="@dimen/screen_edge_margin_minus_12dp" />
-    </me.zhanghai.android.files.ui.CoordinatorAppBarLayout>
+    </moe.sourceles.ui.CoordinatorAppBarLayout>
 </merge>

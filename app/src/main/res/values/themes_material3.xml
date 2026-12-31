@@ -47,7 +47,6 @@
         <item name="colorSurfaceContainerHighest">@color/sourceless_surface_container_highest</item>
         <item name="colorSurfaceBright">@color/sourceless_surface_light</item>
         <item name="colorSurfaceDim">@color/sourceless_surface_container_high</item>
-        <item name="colorSurfaceTint">@color/sourceless_primary</item>
         <item name="colorOutline">@color/sourceless_outline</item>
         <item name="colorOutlineVariant">@color/sourceless_outline_variant</item>
         <item name="android:colorBackground">@color/sourceless_surface</item>
@@ -132,7 +131,6 @@
         <item name="colorSurfaceContainerHighest">#34323B</item>
         <item name="colorSurfaceBright">#1A1920</item>
         <item name="colorSurfaceDim">#292830</item>
-        <item name="colorSurfaceTint">#BFC2FF</item>
         <item name="colorOutline">#938F99</item>
         <item name="colorOutlineVariant">#49454F</item>
         <item name="colorOnBackground">#E6E1E9</item>

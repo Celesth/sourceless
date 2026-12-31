@@ -12,7 +12,7 @@
     android:layout_height="match_parent"
     android:fitsSystemWindows="true">
 
-    <me.zhanghai.android.files.ui.CoordinatorAppBarLayout
+    <moe.sourceles.ui.CoordinatorAppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?colorAppBarSurface"
@@ -27,9 +27,9 @@
             app:popupTheme="?actionBarPopupTheme"
             app:subtitleTextAppearance="@style/TextAppearance.MaterialFiles.ToolbarSubtitle"
             app:titleTextAppearance="@style/TextAppearance.MaterialFiles.ToolbarTitle" />
-    </me.zhanghai.android.files.ui.CoordinatorAppBarLayout>
+    </moe.sourceles.ui.CoordinatorAppBarLayout>
 
-    <me.zhanghai.android.files.ui.CoordinatorScrollingFrameLayout
+    <moe.sourceles.ui.CoordinatorScrollingFrameLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
@@ -351,5 +351,5 @@
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
-    </me.zhanghai.android.files.ui.CoordinatorScrollingFrameLayout>
+    </moe.sourceles.ui.CoordinatorScrollingFrameLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
