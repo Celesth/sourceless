@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<!--
-  ~ Copyright (c) 2018 Hai Zhang <dreaming.in.code.zh@gmail.com>
-  ~ All Rights Reserved.
-  -->
-
 <me.zhanghai.android.files.ui.CheckableForegroundLinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/itemLayout"
     android:layout_width="match_parent"
     android:layout_height="@dimen/two_line_list_item_height"
-    android:foreground="?selectableItemBackground"
+    android:layout_marginStart="10dp"
+    android:layout_marginTop="3dp"
+    android:layout_marginEnd="10dp"
+    android:layout_marginBottom="3dp"
+    android:background="@color/sourceless_card_background"
+    android:foreground="@drawable/file_item_foreground_rounded"
     android:gravity="center_vertical"
     android:orientation="horizontal">
 
@@ -19,8 +19,9 @@
         android:id="@+id/iconLayout"
         android:layout_width="@dimen/touch_target_size"
         android:layout_height="@dimen/touch_target_size"
-        android:layout_marginStart="@dimen/screen_edge_margin_minus_4dp"
+        android:layout_marginStart="@dimen/screen_edge_margin_minus_12dp"
         android:layout_marginEnd="@dimen/content_start_from_screen_edge_margin_minus_44dp"
+        android:background="@drawable/file_item_icon_background"
         android:clipToPadding="false"
         android:duplicateParentState="true"
         android:padding="@dimen/touch_target_large_icon_padding">
@@ -74,7 +75,6 @@
         android:duplicateParentState="true"
         android:orientation="vertical">
 
-        <!-- Lint says android:ellipsize="middle" and android:maxLines="1" crashes. -->
         <TextView
             android:id="@+id/nameText"
             android:layout_width="wrap_content"
@@ -88,6 +88,7 @@
             android:id="@+id/descriptionText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
             android:duplicateParentState="true"
             android:ellipsize="end"
             android:maxLines="1"
@@ -95,20 +96,15 @@
             android:textColor="?android:textColorSecondary" />
     </LinearLayout>
 
-    <!--
-      ~ Cannot use android:duplicateParentState="true" because a button needs to have its own
-      ~ pressed state, etc. Necessary states will be duplicated manually in the adapter
-      ~ implementation.
-      -->
     <me.zhanghai.android.foregroundcompat.ForegroundImageButton
         android:id="@+id/menuButton"
         android:layout_width="@dimen/touch_target_size"
         android:layout_height="@dimen/touch_target_size"
         android:layout_marginStart="@dimen/content_start_from_screen_edge_margin_minus_36dp_considering_at_least_8dp"
         android:layout_marginEnd="@dimen/screen_edge_margin_minus_12dp_at_least_8dp"
-        android:padding="@dimen/touch_target_icon_padding"
         android:background="@null"
         android:foreground="@drawable/selectable_item_background_oval"
+        android:padding="@dimen/touch_target_icon_padding"
         android:src="@drawable/more_vertical_icon_white_24dp"
         app:tint="?colorControlNormal" />
 </me.zhanghai.android.files.ui.CheckableForegroundLinearLayout>

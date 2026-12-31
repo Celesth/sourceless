@@ -7,7 +7,7 @@
 
 <resources>
 
-    <style name="Platform.V23.Theme.MaterialFiles.Material3" parent="Theme.Material3.DynamicColors.DayNight.NoActionBar">
+    <style name="Platform.V23.Theme.MaterialFiles.Material3" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimaryDark">@color/system_window_scrim_material3</item>
         <item name="android:windowLightStatusBar">?isLightTheme</item>
     </style>
@@ -22,6 +22,36 @@
         <item name="android:windowAllowEnterTransitionOverlap">true</item>
         <item name="android:windowAllowReturnTransitionOverlap">true</item>
 
+        <item name="colorPrimary">@color/sourceless_primary</item>
+        <item name="colorOnPrimary">@color/sourceless_on_primary</item>
+        <item name="colorPrimaryContainer">@color/sourceless_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/sourceless_on_primary_container</item>
+        <item name="colorSecondary">@color/sourceless_secondary</item>
+        <item name="colorOnSecondary">@color/sourceless_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/sourceless_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/sourceless_on_secondary_container</item>
+        <item name="colorTertiary">@color/sourceless_tertiary</item>
+        <item name="colorOnTertiary">@color/sourceless_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/sourceless_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/sourceless_on_tertiary_container</item>
+        <item name="colorError">@color/sourceless_error</item>
+        <item name="colorOnError">@color/sourceless_on_error</item>
+        <item name="colorSurface">@color/sourceless_surface</item>
+        <item name="colorOnSurface">@color/sourceless_on_surface</item>
+        <item name="colorSurfaceVariant">@color/sourceless_surface_container</item>
+        <item name="colorOnSurfaceVariant">@color/sourceless_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/sourceless_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/sourceless_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/sourceless_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/sourceless_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/sourceless_surface_container_highest</item>
+        <item name="colorSurfaceBright">@color/sourceless_surface_light</item>
+        <item name="colorSurfaceDim">@color/sourceless_surface_container_high</item>
+        <item name="colorSurfaceTint">@color/sourceless_primary</item>
+        <item name="colorOutline">@color/sourceless_outline</item>
+        <item name="colorOutlineVariant">@color/sourceless_outline_variant</item>
+        <item name="android:colorBackground">@color/sourceless_surface</item>
+        <item name="colorOnBackground">@color/sourceless_on_surface</item>
         <item name="colorAccent">?colorPrimary</item>
         <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.MaterialFiles.Material3.SmallComponent</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MaterialFiles.Material3.MediumComponent</item>
@@ -40,7 +70,7 @@
         <item name="toolbarStyle">@style/Widget.MaterialFiles.Material3.Toolbar</item>
         <item name="minTouchTargetSize">0dp</item>
 
-        <item name="colorAppBarSurface">?colorSurface</item>
+        <item name="colorAppBarSurface">@color/sourceless_app_bar</item>
     </style>
     <style name="Theme.MaterialFiles.Material3" parent="Base.Theme.MaterialFiles.Material3" />
 
@@ -60,7 +90,7 @@
     </style>
     <style name="Theme.MaterialFiles.Material3.Translucent" parent="Base.Theme.MaterialFiles.Material3.Translucent" />
 
-    <style name="Platform.V23.Theme.MaterialFiles.Material3.Immersive" parent="Theme.Material3.DynamicColors.Dark.NoActionBar">
+    <style name="Platform.V23.Theme.MaterialFiles.Material3.Immersive" parent="Theme.Material3.Dark.NoActionBar">
         <item name="android:navigationBarColor">?colorPrimaryDark</item>
 
         <item name="colorPrimaryDark">@color/dark_50_percent</item>
@@ -77,6 +107,35 @@
         <item name="android:windowAllowReturnTransitionOverlap">true</item>
         <item name="android:windowBackground">@android:color/black</item>
 
+        <item name="colorPrimary">#BFC2FF</item>
+        <item name="colorOnPrimary">#1E2478</item>
+        <item name="colorPrimaryContainer">#353F9A</item>
+        <item name="colorOnPrimaryContainer">#DEE0FF</item>
+        <item name="colorSecondary">#6FD8CC</item>
+        <item name="colorOnSecondary">#003733</item>
+        <item name="colorSecondaryContainer">#1F4D48</item>
+        <item name="colorOnSecondaryContainer">#A6F2E8</item>
+        <item name="colorTertiary">#FFB960</item>
+        <item name="colorOnTertiary">#4A2800</item>
+        <item name="colorTertiaryContainer">#5F3A00</item>
+        <item name="colorOnTertiaryContainer">#FFDEB0</item>
+        <item name="colorError">#FFB4AB</item>
+        <item name="colorOnError">#690005</item>
+        <item name="colorSurface">#121116</item>
+        <item name="colorOnSurface">#E6E1E9</item>
+        <item name="colorSurfaceVariant">#1F1E25</item>
+        <item name="colorOnSurfaceVariant">#CAC4D0</item>
+        <item name="colorSurfaceContainerLowest">#0D0C11</item>
+        <item name="colorSurfaceContainerLow">#1A1920</item>
+        <item name="colorSurfaceContainer">#1F1E25</item>
+        <item name="colorSurfaceContainerHigh">#292830</item>
+        <item name="colorSurfaceContainerHighest">#34323B</item>
+        <item name="colorSurfaceBright">#1A1920</item>
+        <item name="colorSurfaceDim">#292830</item>
+        <item name="colorSurfaceTint">#BFC2FF</item>
+        <item name="colorOutline">#938F99</item>
+        <item name="colorOutlineVariant">#49454F</item>
+        <item name="colorOnBackground">#E6E1E9</item>
         <item name="colorAccent">?colorPrimary</item>
         <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.MaterialFiles.Material3.SmallComponent</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MaterialFiles.Material3.MediumComponent</item>

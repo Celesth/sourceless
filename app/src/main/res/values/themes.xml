@@ -24,11 +24,22 @@
 
         <item name="colorPrimary">@color/color_primary</item>
         <item name="colorPrimaryVariant">?colorPrimary</item>
-        <item name="colorSecondary">?colorPrimary</item>
-        <item name="colorOnSecondary">?colorOnPrimary</item>
-        <item name="colorSecondaryVariant">?colorSecondary</item>
+        <item name="colorOnPrimary">@color/sourceless_on_primary</item>
+        <item name="colorSecondary">@color/sourceless_secondary</item>
+        <item name="colorOnSecondary">@color/sourceless_on_secondary</item>
+        <item name="colorSecondaryVariant">@color/sourceless_secondary</item>
         <item name="colorSurface">@color/color_surface</item>
+        <item name="colorOnSurface">@color/sourceless_on_surface</item>
+        <item name="colorOnBackground">@color/sourceless_on_surface</item>
+        <item name="colorSurfaceVariant">@color/sourceless_surface_container</item>
+        <item name="colorOnSurfaceVariant">@color/sourceless_on_surface_variant</item>
+        <item name="colorOutline">@color/sourceless_outline</item>
+        <item name="colorOutlineVariant">@color/sourceless_outline_variant</item>
+        <item name="colorError">@color/sourceless_error</item>
+        <item name="colorOnError">@color/sourceless_on_error</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.MaterialFiles.SmallComponent</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MaterialFiles.MediumComponent</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.MaterialFiles.LargeComponent</item>
         <item name="buttonBarButtonStyle">@style/Widget.MaterialComponents.Button.TextButton.Dialog</item>
         <item name="materialCardViewStyle">@style/Widget.MaterialFiles.CardView</item>
         <item name="navigationViewStyle">@style/Widget.MaterialFiles.NavigationView</item>
@@ -36,7 +47,7 @@
         <item name="textInputStyle">?textInputOutlinedStyle</item>
         <item name="minTouchTargetSize">0dp</item>
 
-        <item name="colorAppBarSurface">?colorSurface</item>
+        <item name="colorAppBarSurface">@color/sourceless_app_bar</item>
     </style>
     <style name="Theme.MaterialFiles" parent="Base.Theme.MaterialFiles" />
 
@@ -79,7 +90,20 @@
         <item name="colorOnSecondary">?colorOnPrimary</item>
         <item name="colorSecondaryVariant">?colorSecondary</item>
         <item name="colorSurface">@color/color_surface_dark</item>
+        <item name="colorOnPrimary">#1E2478</item>
+        <item name="colorOnPrimaryContainer">#DEE0FF</item>
+        <item name="colorSurfaceVariant">#1F1E25</item>
+        <item name="colorOnSurface">#E6E1E9</item>
+        <item name="colorOnSurfaceVariant">#CAC4D0</item>
+        <item name="colorOutline">#938F99</item>
+        <item name="colorOutlineVariant">#49454F</item>
+        <item name="colorError">#FFB4AB</item>
+        <item name="colorOnError">#690005</item>
+        <item name="colorSecondary">#6FD8CC</item>
+        <item name="colorOnSecondary">#003733</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.MaterialFiles.SmallComponent</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MaterialFiles.MediumComponent</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.MaterialFiles.LargeComponent</item>
         <item name="buttonBarButtonStyle">@style/Widget.MaterialComponents.Button.TextButton.Dialog</item>
         <item name="materialCardViewStyle">@style/Widget.MaterialFiles.CardView</item>
         <item name="navigationViewStyle">@style/Widget.MaterialFiles.NavigationView</item>

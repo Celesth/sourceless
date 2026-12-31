@@ -17,16 +17,16 @@
 
     <color name="activity_icon_tint">@color/secondary_text_default_material_dark</color>
 
-    <color name="file_icon_light_blue">#6F9EF3</color>
-    <color name="file_icon_blue">#4285F4</color>
-    <color name="file_icon_cyan">#78D9EC</color>
-    <color name="file_icon_light_green">#81C995</color>
-    <color name="file_icon_green">#4FB885</color>
-    <color name="file_icon_deep_green">#3FB179</color>
-    <color name="file_icon_grey">#9AA0A6</color>
-    <color name="file_icon_orange">#FD9167</color>
-    <color name="file_icon_purple">#C58AF9</color>
-    <color name="file_icon_red">#F28B82</color>
-    <color name="file_icon_deep_red">#E8877F</color>
-    <color name="file_icon_yellow">#F8CF5C</color>
+    <color name="file_icon_light_blue">#93A8FF</color>
+    <color name="file_icon_blue">#7C93FF</color>
+    <color name="file_icon_cyan">#5AD4E8</color>
+    <color name="file_icon_light_green">#6EE7B7</color>
+    <color name="file_icon_green">#34D399</color>
+    <color name="file_icon_deep_green">#10B981</color>
+    <color name="file_icon_grey">#94A3B8</color>
+    <color name="file_icon_orange">#FDBA74</color>
+    <color name="file_icon_purple">#C4B5FD</color>
+    <color name="file_icon_red">#FCA5A5</color>
+    <color name="file_icon_deep_red">#F87171</color>
+    <color name="file_icon_yellow">#FCD34D</color>
 </resources>

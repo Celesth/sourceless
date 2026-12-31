@@ -24,7 +24,9 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?actionBarSize"
-            app:popupTheme="?actionBarPopupTheme" />
+            app:popupTheme="?actionBarPopupTheme"
+            app:subtitleTextAppearance="@style/TextAppearance.MaterialFiles.ToolbarSubtitle"
+            app:titleTextAppearance="@style/TextAppearance.MaterialFiles.ToolbarTitle" />
     </me.zhanghai.android.files.ui.CoordinatorAppBarLayout>
 
     <me.zhanghai.android.files.ui.CoordinatorScrollingFrameLayout

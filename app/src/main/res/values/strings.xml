@@ -7,7 +7,9 @@
 
 <resources>
 
-    <string name="app_name">Material Files</string>
+    <string name="app_name">Sourceless</string>
+    <string name="navigation_header_subtitle">File manager</string>
+    <string name="about_tagline">A beautifully redesigned file manager</string>
 
     <string name="close">Close</string>
     <string name="copy">Copy</string>

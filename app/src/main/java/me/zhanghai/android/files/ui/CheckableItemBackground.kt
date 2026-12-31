@@ -7,12 +7,12 @@ package me.zhanghai.android.files.ui
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import androidx.annotation.Dimension
 import androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat
+import me.zhanghai.android.files.R
+import me.zhanghai.android.files.compat.getColorCompat
 import me.zhanghai.android.files.util.asColor
 import me.zhanghai.android.files.util.dpToDimension
 import me.zhanghai.android.files.util.dpToDimensionPixelOffset
@@ -37,13 +37,21 @@ object CheckableItemBackground {
             val shortAnimTime = context.shortAnimTime
             setEnterFadeDuration(shortAnimTime)
             setExitFadeDuration(shortAnimTime)
-            val checkedDrawable = GradientDrawable().apply {
+            val primaryColor = context.getColorByAttr(androidx.appcompat.R.attr.colorPrimary)
+            val strokeWidth = context.dpToDimensionPixelOffset(insetDp.coerceAtLeast(1f))
+            val normalDrawable = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
                 cornerRadius = context.dpToDimension(cornerSizeDp)
-                val primaryColor = context.getColorByAttr(androidx.appcompat.R.attr.colorPrimary)
-                setColor(primaryColor.asColor().withModulatedAlpha(0.12f).value)
-                setStroke(2 * context.dpToDimensionPixelOffset(insetDp), Color.TRANSPARENT)
+                setColor(context.getColorCompat(R.color.sourceless_card_background))
+                setStroke(strokeWidth, context.getColorCompat(R.color.sourceless_card_stroke))
+            }
+            val checkedDrawable = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = context.dpToDimension(cornerSizeDp)
+                setColor(primaryColor.asColor().withModulatedAlpha(0.16f).value)
+                setStroke(strokeWidth, primaryColor)
             }
             addState(intArrayOf(android.R.attr.state_checked), checkedDrawable)
-            addState(intArrayOf(), ColorDrawable(Color.TRANSPARENT))
+            addState(intArrayOf(), normalDrawable)
         }
 }

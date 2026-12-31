@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+    <!-- Sourceless brand palette (dark) -->
+    <color name="sourceless_primary">#BFC2FF</color>
+    <color name="sourceless_on_primary">#1E2478</color>
+    <color name="sourceless_primary_container">#353F9A</color>
+    <color name="sourceless_on_primary_container">#DEE0FF</color>
+    <color name="sourceless_secondary">#6FD8CC</color>
+    <color name="sourceless_on_secondary">#003733</color>
+    <color name="sourceless_secondary_container">#1F4D48</color>
+    <color name="sourceless_on_secondary_container">#A6F2E8</color>
+    <color name="sourceless_tertiary">#FFB960</color>
+    <color name="sourceless_on_tertiary">#4A2800</color>
+    <color name="sourceless_tertiary_container">#5F3A00</color>
+    <color name="sourceless_on_tertiary_container">#FFDEB0</color>
+    <color name="sourceless_error">#FFB4AB</color>
+    <color name="sourceless_on_error">#690005</color>
+    <color name="sourceless_surface">#121116</color>
+    <color name="sourceless_surface_light">#1A1920</color>
+    <color name="sourceless_surface_container_lowest">#0D0C11</color>
+    <color name="sourceless_surface_container_low">#1A1920</color>
+    <color name="sourceless_surface_container">#1F1E25</color>
+    <color name="sourceless_surface_container_high">#292830</color>
+    <color name="sourceless_surface_container_highest">#34323B</color>
+    <color name="sourceless_on_surface">#E6E1E9</color>
+    <color name="sourceless_on_surface_variant">#CAC4D0</color>
+    <color name="sourceless_outline">#938F99</color>
+    <color name="sourceless_outline_variant">#49454F</color>
+    <color name="sourceless_app_bar">#121116</color>
+    <color name="sourceless_card_background">#1D1C23</color>
+    <color name="sourceless_card_stroke">#2E2B36</color>
+    <color name="sourceless_icon_container">#2A2834</color>
+    <color name="sourceless_divider">#2E2B36</color>
+    <color name="sourceless_nav_header_start">#312E81</color>
+    <color name="sourceless_nav_header_end">#4C1D95</color>
+    <color name="sourceless_selection">#353F9A</color>
+    <color name="sourceless_scrim">#66000000</color>
+</resources>
