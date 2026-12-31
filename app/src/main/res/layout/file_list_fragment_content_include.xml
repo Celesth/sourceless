@@ -91,7 +91,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
                     android:text="@string/home_title"
-                    android:textColor="@color/sourceles_on_surface"
+                    android:textColor="@color/sourceless_on_surface"
                     android:textSize="34sp"
                     android:textStyle="bold" />
 
@@ -100,7 +100,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="@string/home_subtitle"
-                    android:textColor="@color/sourceles_on_surface_variant"
+                    android:textColor="@color/sourceless_on_surface_variant"
                     android:textSize="14sp" />
 
                 <com.google.android.material.card.MaterialCardView
@@ -108,10 +108,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    app:cardBackgroundColor="@color/sourceles_card_background"
+                    app:cardBackgroundColor="@color/sourceless_card_background"
                     app:cardCornerRadius="22dp"
                     app:cardElevation="0dp"
-                    app:strokeColor="@color/sourceles_card_stroke"
+                    app:strokeColor="@color/sourceless_card_stroke"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -133,9 +133,9 @@
                                 android:indeterminate="false"
                                 android:max="100"
                                 android:progress="0"
-                                app:indicatorColor="@color/sourceles_primary"
+                                app:indicatorColor="@color/sourceless_primary"
                                 app:indicatorSize="92dp"
-                                app:trackColor="@color/sourceles_icon_container"
+                                app:trackColor="@color/sourceless_icon_container"
                                 app:trackCornerRadius="5dp"
                                 app:trackThickness="10dp" />
 
@@ -146,7 +146,7 @@
                                 android:layout_gravity="center"
                                 android:fontFamily="sans-serif-medium"
                                 android:text="@string/home_storage_percent_unknown"
-                                android:textColor="@color/sourceles_on_surface"
+                                android:textColor="@color/sourceless_on_surface"
                                 android:textSize="20sp"
                                 android:textStyle="bold" />
                         </FrameLayout>
@@ -164,7 +164,7 @@
                                 android:fontFamily="sans-serif-medium"
                                 android:letterSpacing="0.04"
                                 android:text="@string/home_storage_title"
-                                android:textColor="@color/sourceles_on_surface_variant"
+                                android:textColor="@color/sourceless_on_surface_variant"
                                 android:textSize="12sp" />
 
                             <TextView
@@ -176,7 +176,7 @@
                                 android:fontFamily="sans-serif-medium"
                                 android:maxLines="1"
                                 android:text="@string/home_storage_calculating"
-                                android:textColor="@color/sourceles_on_surface"
+                                android:textColor="@color/sourceless_on_surface"
                                 android:textSize="20sp"
                                 android:textStyle="bold" />
 
@@ -187,7 +187,7 @@
                                 android:layout_marginTop="4dp"
                                 android:ellipsize="end"
                                 android:maxLines="2"
-                                android:textColor="@color/sourceles_on_surface_variant"
+                                android:textColor="@color/sourceless_on_surface_variant"
                                 android:textSize="13sp" />
                         </LinearLayout>
                     </LinearLayout>
@@ -202,7 +202,7 @@
                     android:letterSpacing="0.08"
                     android:text="@string/home_section_main"
                     android:textAllCaps="true"
-                    android:textColor="@color/sourceles_on_surface_variant"
+                    android:textColor="@color/sourceless_on_surface_variant"
                     android:textSize="12sp" />
 
                 <LinearLayout
@@ -221,11 +221,11 @@
                         android:layout_weight="1"
                         android:clickable="true"
                         android:focusable="true"
-                        app:cardBackgroundColor="@color/sourceles_card_background"
+                        app:cardBackgroundColor="@color/sourceless_card_background"
                         app:cardCornerRadius="20dp"
                         app:cardElevation="0dp"
-                        app:rippleColor="@color/sourceles_selection"
-                        app:strokeColor="@color/sourceles_card_stroke"
+                        app:rippleColor="@color/sourceless_selection"
+                        app:strokeColor="@color/sourceless_card_stroke"
                         app:strokeWidth="1dp">
 
                         <LinearLayout
@@ -246,7 +246,7 @@
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/image_icon_white_24dp"
-                                    app:tint="@color/sourceles_primary" />
+                                    app:tint="@color/sourceless_primary" />
                             </FrameLayout>
 
                             <TextView
@@ -255,7 +255,7 @@
                                 android:layout_marginTop="14dp"
                                 android:fontFamily="sans-serif-medium"
                                 android:text="@string/navigation_standard_directory_pictures"
-                                android:textColor="@color/sourceles_on_surface"
+                                android:textColor="@color/sourceless_on_surface"
                                 android:textSize="15sp" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
@@ -268,11 +268,11 @@
                         android:layout_weight="1"
                         android:clickable="true"
                         android:focusable="true"
-                        app:cardBackgroundColor="@color/sourceles_card_background"
+                        app:cardBackgroundColor="@color/sourceless_card_background"
                         app:cardCornerRadius="20dp"
                         app:cardElevation="0dp"
-                        app:rippleColor="@color/sourceles_selection"
-                        app:strokeColor="@color/sourceles_card_stroke"
+                        app:rippleColor="@color/sourceless_selection"
+                        app:strokeColor="@color/sourceless_card_stroke"
                         app:strokeWidth="1dp">
 
                         <LinearLayout
@@ -293,7 +293,7 @@
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/document_icon_white_24dp"
-                                    app:tint="@color/sourceles_primary" />
+                                    app:tint="@color/sourceless_primary" />
                             </FrameLayout>
 
                             <TextView
@@ -302,7 +302,7 @@
                                 android:layout_marginTop="14dp"
                                 android:fontFamily="sans-serif-medium"
                                 android:text="@string/navigation_standard_directory_documents"
-                                android:textColor="@color/sourceles_on_surface"
+                                android:textColor="@color/sourceless_on_surface"
                                 android:textSize="15sp" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
@@ -323,11 +323,11 @@
                         android:layout_weight="1"
                         android:clickable="true"
                         android:focusable="true"
-                        app:cardBackgroundColor="@color/sourceles_card_background"
+                        app:cardBackgroundColor="@color/sourceless_card_background"
                         app:cardCornerRadius="20dp"
                         app:cardElevation="0dp"
-                        app:rippleColor="@color/sourceles_selection"
-                        app:strokeColor="@color/sourceles_card_stroke"
+                        app:rippleColor="@color/sourceless_selection"
+                        app:strokeColor="@color/sourceless_card_stroke"
                         app:strokeWidth="1dp">
 
                         <LinearLayout
@@ -348,7 +348,7 @@
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/audio_icon_white_24dp"
-                                    app:tint="@color/sourceles_primary" />
+                                    app:tint="@color/sourceless_primary" />
                             </FrameLayout>
 
                             <TextView
@@ -357,7 +357,7 @@
                                 android:layout_marginTop="14dp"
                                 android:fontFamily="sans-serif-medium"
                                 android:text="@string/navigation_standard_directory_music"
-                                android:textColor="@color/sourceles_on_surface"
+                                android:textColor="@color/sourceless_on_surface"
                                 android:textSize="15sp" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
@@ -370,11 +370,11 @@
                         android:layout_weight="1"
                         android:clickable="true"
                         android:focusable="true"
-                        app:cardBackgroundColor="@color/sourceles_card_background"
+                        app:cardBackgroundColor="@color/sourceless_card_background"
                         app:cardCornerRadius="20dp"
                         app:cardElevation="0dp"
-                        app:rippleColor="@color/sourceles_selection"
-                        app:strokeColor="@color/sourceles_card_stroke"
+                        app:rippleColor="@color/sourceless_selection"
+                        app:strokeColor="@color/sourceless_card_stroke"
                         app:strokeWidth="1dp">
 
                         <LinearLayout
@@ -395,7 +395,7 @@
                                     android:layout_gravity="center"
                                     android:contentDescription="@null"
                                     android:src="@drawable/download_icon_white_24dp"
-                                    app:tint="@color/sourceles_primary" />
+                                    app:tint="@color/sourceless_primary" />
                             </FrameLayout>
 
                             <TextView
@@ -404,7 +404,7 @@
                                 android:layout_marginTop="14dp"
                                 android:fontFamily="sans-serif-medium"
                                 android:text="@string/navigation_standard_directory_downloads"
-                                android:textColor="@color/sourceles_on_surface"
+                                android:textColor="@color/sourceless_on_surface"
                                 android:textSize="15sp" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
@@ -427,7 +427,7 @@
                         android:letterSpacing="0.08"
                         android:text="@string/home_section_internal_storage"
                         android:textAllCaps="true"
-                        android:textColor="@color/sourceles_on_surface_variant"
+                        android:textColor="@color/sourceless_on_surface_variant"
                         android:textSize="12sp" />
 
                     <TextView
@@ -443,7 +443,7 @@
                         android:paddingEnd="12dp"
                         android:paddingBottom="6dp"
                         android:text="@string/home_all_files"
-                        android:textColor="@color/sourceles_on_primary_container"
+                        android:textColor="@color/sourceless_on_primary_container"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -455,17 +455,17 @@
                     android:layout_marginTop="4dp"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:textColor="@color/sourceles_on_surface_variant"
+                    android:textColor="@color/sourceless_on_surface_variant"
                     android:textSize="12sp" />
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    app:cardBackgroundColor="@color/sourceles_card_background"
+                    app:cardBackgroundColor="@color/sourceless_card_background"
                     app:cardCornerRadius="20dp"
                     app:cardElevation="0dp"
-                    app:strokeColor="@color/sourceles_card_stroke"
+                    app:strokeColor="@color/sourceless_card_stroke"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -490,7 +490,7 @@
                             android:gravity="center"
                             android:padding="24dp"
                             android:text="@string/home_folders_empty"
-                            android:textColor="@color/sourceles_on_surface_variant"
+                            android:textColor="@color/sourceless_on_surface_variant"
                             android:textSize="14sp"
                             android:visibility="gone" />
 
