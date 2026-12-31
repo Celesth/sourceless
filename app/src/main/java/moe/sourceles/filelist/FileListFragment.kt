@@ -695,7 +695,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     private fun updateHomeFolders(
-        stateful: Stateful<List<FileItem>>? = viewModel.fileListStateful
+        stateful: Stateful<List<FileItem>>? = viewModel.fileListLiveData.value
     ) {
         if (!this::binding.isInitialized) {
             return
@@ -932,7 +932,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     private fun updateAdapterFileList() {
-        var files = viewModel.fileListStateful.value ?: return
+        var files = viewModel.fileListLiveData.value?.value ?: return
         if (!Settings.FILE_LIST_SHOW_HIDDEN_FILES.valueCompat) {
             files = files.filterNot { it.isHidden }
         }
@@ -1532,7 +1532,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     override fun hasFileWithName(name: String): Boolean = getFileWithName(name) != null
 
     private fun getFileWithName(name: String): FileItem? {
-        val fileListData = viewModel.fileListStateful
+        val fileListData = viewModel.fileListLiveData.value
         if (fileListData !is Success) {
             return null
         }
