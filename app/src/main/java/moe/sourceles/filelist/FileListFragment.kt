@@ -16,6 +16,7 @@ import android.os.Bundle
 import android.os.Environment
 import android.os.Handler
 import android.os.Looper
+import android.os.StatFs
 import android.text.TextUtils
 import android.view.KeyCharacterMap
 import android.view.KeyEvent
@@ -26,6 +27,7 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
@@ -48,6 +50,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.google.android.material.progressindicator.CircularProgressIndicator
 import com.leinardi.android.speeddial.SpeedDialView
 import java8.nio.file.Path
 import java8.nio.file.Paths
@@ -64,11 +67,14 @@ import moe.sourceles.databinding.FileListFragmentBottomBarIncludeBinding
 import moe.sourceles.databinding.FileListFragmentContentIncludeBinding
 import moe.sourceles.databinding.FileListFragmentIncludeBinding
 import moe.sourceles.databinding.FileListFragmentSpeedDialIncludeBinding
+import moe.sourceles.databinding.HomeFolderItemBinding
 import moe.sourceles.file.FileItem
 import moe.sourceles.file.MimeType
+import moe.sourceles.file.asFileSize
 import moe.sourceles.file.asMimeTypeOrNull
 import moe.sourceles.file.extension
 import moe.sourceles.file.fileProviderUri
+import moe.sourceles.file.iconRes
 import moe.sourceles.file.isApk
 import moe.sourceles.file.isImage
 import moe.sourceles.filejob.FileJobService
@@ -167,6 +173,19 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
     private val viewModel by viewModels { { FileListViewModel() } }
 
+    private val homePath: Path by lazy {
+        @Suppress("DEPRECATION")
+        Paths.get(Environment.getExternalStorageDirectory().absolutePath)
+    }
+
+    private var showHome: Boolean = true
+
+    private var homeFoldersSignature: String? = null
+
+    private val isShowingHome: Boolean
+        get() = showHome && viewModel.currentPathLiveData.value == homePath &&
+            !viewModel.searchState.isSearching && viewModel.pickOptions == null
+
     private lateinit var binding: Binding
 
     private lateinit var navigationFragment: NavigationFragment
@@ -234,6 +253,24 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         }
         binding.appBarLayout.syncBackgroundColorTo(binding.overlayToolbar)
         binding.breadcrumbLayout.setListener(this)
+        binding.homePicturesCard.setOnClickListener {
+            navigateToStandardDirectory(Environment.DIRECTORY_PICTURES)
+        }
+        binding.homeDocumentsCard.setOnClickListener {
+            navigateToStandardDirectory(Environment.DIRECTORY_DOCUMENTS)
+        }
+        binding.homeMusicCard.setOnClickListener {
+            navigateToStandardDirectory(Environment.DIRECTORY_MUSIC)
+        }
+        binding.homeDownloadsCard.setOnClickListener {
+            navigateToStandardDirectory(Environment.DIRECTORY_DOWNLOADS)
+        }
+        binding.homeAllFilesButton.setOnClickListener {
+            showHome = false
+            updateHomeVisibility()
+            viewModel.reload()
+        }
+        binding.homeStoragePath.text = homePath.toUserFriendlyString()
         if (!(activity.hasSw600Dp && activity.isOrientationLandscape)) {
             binding.swipeRefreshLayout.setProgressViewEndTarget(
                 true, binding.swipeRefreshLayout.progressViewEndOffset
@@ -341,6 +378,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             }
         }
         viewModel.currentPathLiveData.observe(viewLifecycleOwner) { onCurrentPathChanged(it) }
+        viewModel.searchStateLiveData.observe(viewLifecycleOwner) { updateHomeVisibility() }
         viewModel.searchViewExpandedLiveData.observe(viewLifecycleOwner) {
             onSearchViewExpandedChanged(it)
         }
@@ -373,6 +411,10 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     override fun onResume() {
         super.onResume()
 
+        if (this::binding.isInitialized && isShowingHome) {
+            updateHomeStorage()
+            updateHomeFolders()
+        }
         if (!viewModel.isNotificationPermissionRequested) {
             ensureStorageAccess()
         }
@@ -578,6 +620,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     private fun onCurrentPathChanged(path: Path) {
+        updateHomeVisibility()
         updateOverlayToolbar()
         updateBottomToolbar()
     }
@@ -586,7 +629,156 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         updateViewSortMenuItems()
     }
 
+    private fun updateHomeVisibility() {
+        if (!this::binding.isInitialized) {
+            return
+        }
+        val showingHome = isShowingHome
+        binding.homeScrollView.isVisible = showingHome
+        binding.swipeRefreshLayout.isVisible = !showingHome
+        binding.breadcrumbLayout.isVisible = !showingHome
+        binding.speedDialView.isVisible = !showingHome
+        if (showingHome) {
+            binding.progress.isVisible = false
+            binding.errorText.isVisible = false
+            binding.emptyView.isVisible = false
+            binding.swipeRefreshLayout.isRefreshing = false
+            updateHomeStorage()
+            updateHomeFolders()
+            binding.toolbar.title = getString(R.string.app_name)
+            binding.toolbar.subtitle = getString(R.string.navigation_header_subtitle)
+            requireActivity().title = getString(R.string.app_name)
+            binding.appBarLayout.setExpanded(true, true)
+        } else {
+            binding.toolbar.title = getString(R.string.file_list_title)
+            requireActivity().title = getString(R.string.file_list_title)
+        }
+    }
+
+    private fun updateHomeStorage() {
+        if (!this::binding.isInitialized) {
+            return
+        }
+        val context = context ?: return
+        try {
+            val statFs = StatFs(homePath.toString())
+            val totalBytes = statFs.totalBytes.coerceAtLeast(0L)
+            val availableBytes = statFs.availableBytes.coerceIn(0L, totalBytes)
+            val usedBytes = (totalBytes - availableBytes).coerceAtLeast(0L)
+            val percent = if (totalBytes > 0L) {
+                ((usedBytes.toDouble() / totalBytes.toDouble()) * 100).roundToInt()
+                    .coerceIn(0, 100)
+            } else {
+                0
+            }
+            binding.homeStorageProgress.setProgressCompat(percent, true)
+            binding.homeStoragePercent.text =
+                context.getString(R.string.home_storage_percent_format, percent)
+            binding.homeStorageFree.text = context.getString(
+                R.string.home_storage_available_format,
+                availableBytes.asFileSize().formatHumanReadable(context)
+            )
+            binding.homeStorageDetail.text = context.getString(
+                R.string.home_storage_used_detail_format,
+                usedBytes.asFileSize().formatHumanReadable(context),
+                totalBytes.asFileSize().formatHumanReadable(context)
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+            binding.homeStorageProgress.setProgressCompat(0, false)
+            binding.homeStoragePercent.text =
+                context.getString(R.string.home_storage_percent_unknown)
+            binding.homeStorageFree.text =
+                context.getString(R.string.home_storage_unavailable)
+            binding.homeStorageDetail.text = null
+        }
+    }
+
+    private fun updateHomeFolders(
+        stateful: Stateful<List<FileItem>>? = viewModel.fileListStateful
+    ) {
+        if (!this::binding.isInitialized) {
+            return
+        }
+        when (stateful) {
+            is Loading -> {
+                binding.homeFoldersProgress.isVisible = true
+                binding.homeFolderList.isVisible = false
+                binding.homeFoldersEmpty.isVisible = false
+            }
+            is Failure -> {
+                binding.homeFoldersProgress.isVisible = false
+                binding.homeFolderList.isVisible = false
+                binding.homeFoldersEmpty.isVisible = true
+                binding.homeFoldersEmpty.text = stateful.throwable.toString()
+            }
+            is Success -> {
+                val showHiddenFiles = Settings.FILE_LIST_SHOW_HIDDEN_FILES.valueCompat
+                val folders = stateful.value
+                    .filter { it.attributes.isDirectory }
+                    .filter { showHiddenFiles || !it.isHidden }
+                    .sortedWith(viewModel.sortOptions.createComparator())
+                val signature = buildString {
+                    append(showHiddenFiles)
+                    for (folder in folders) {
+                        append('\u0000')
+                        append(folder.path)
+                    }
+                }
+                binding.homeFoldersProgress.isVisible = false
+                binding.homeFoldersEmpty.isVisible = folders.isEmpty()
+                binding.homeFolderList.isVisible = folders.isNotEmpty()
+                if (folders.isEmpty()) {
+                    binding.homeFoldersEmpty.text = getString(R.string.home_folders_empty)
+                }
+                if (signature == homeFoldersSignature) {
+                    return
+                }
+                homeFoldersSignature = signature
+                binding.homeFolderList.removeAllViews()
+                val inflater = layoutInflater
+                folders.forEachIndexed { index, folder ->
+                    val itemBinding = HomeFolderItemBinding.inflate(
+                        inflater, binding.homeFolderList, false
+                    )
+                    itemBinding.folderIcon.setImageResource(folder.mimeType.iconRes)
+                    itemBinding.folderName.text = folder.name
+                    itemBinding.folderDivider.isVisible = index < folders.lastIndex
+                    itemBinding.root.setOnClickListener {
+                        if (viewModel.pickOptions != null ||
+                            viewModel.selectedFiles.isNotEmpty()
+                        ) {
+                            openFile(folder)
+                        } else {
+                            navigateTo(folder.path)
+                        }
+                    }
+                    binding.homeFolderList.addView(itemBinding.root)
+                }
+            }
+            null -> {
+                binding.homeFoldersProgress.isVisible = true
+                binding.homeFolderList.isVisible = false
+                binding.homeFoldersEmpty.isVisible = false
+            }
+        }
+    }
+
+    private fun navigateToStandardDirectory(directoryName: String) {
+        @Suppress("DEPRECATION")
+        val directory = Environment.getExternalStoragePublicDirectory(directoryName)
+        navigateTo(Paths.get(directory.absolutePath))
+    }
+
     private fun onFileListChanged(stateful: Stateful<List<FileItem>>) {
+        if (isShowingHome) {
+            binding.swipeRefreshLayout.isRefreshing = false
+            binding.progress.isVisible = false
+            binding.errorText.isVisible = false
+            binding.emptyView.isVisible = false
+            updateHomeFolders(stateful)
+            return
+        }
         val files = stateful.value
         val isSearching = viewModel.searchState.isSearching
         when {
@@ -671,6 +863,10 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     private fun onSortOptionsChanged(sortOptions: FileSortOptions) {
         adapter.sortOptions = sortOptions
         updateViewSortMenuItems()
+        homeFoldersSignature = null
+        if (isShowingHome) {
+            updateHomeFolders()
+        }
     }
 
     private fun onViewSortPathSpecificChanged(pathSpecific: Boolean) {
@@ -729,6 +925,10 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     private fun onShowHiddenFilesChanged(showHiddenFiles: Boolean) {
         updateAdapterFileList()
         updateShowHiddenFilesMenuItem()
+        homeFoldersSignature = null
+        if (isShowingHome) {
+            updateHomeFolders()
+        }
     }
 
     private fun updateAdapterFileList() {
@@ -798,6 +998,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         updateOverlayToolbar()
         updateBottomToolbar()
         adapter.pickOptions = pickOptions
+        updateHomeVisibility()
     }
 
     private fun updateSelectAllMenuItem() {
@@ -1447,7 +1648,11 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
     override fun navigateToRoot(path: Path) {
         collapseSearchView()
+        if (path == homePath) {
+            showHome = true
+        }
         viewModel.resetTo(path)
+        updateHomeVisibility()
     }
 
     override fun navigateToDefaultRoot() {
@@ -1668,6 +1873,20 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         val emptyView: View,
         val swipeRefreshLayout: SwipeRefreshLayout,
         val recyclerView: RecyclerView,
+        val homeScrollView: View,
+        val homeStorageProgress: CircularProgressIndicator,
+        val homeStoragePercent: TextView,
+        val homeStorageFree: TextView,
+        val homeStorageDetail: TextView,
+        val homePicturesCard: View,
+        val homeDocumentsCard: View,
+        val homeMusicCard: View,
+        val homeDownloadsCard: View,
+        val homeAllFilesButton: View,
+        val homeStoragePath: TextView,
+        val homeFolderList: LinearLayout,
+        val homeFoldersProgress: ProgressBar,
+        val homeFoldersEmpty: TextView,
         val bottomBarLayout: ViewGroup,
         val bottomToolbar: Toolbar,
         val bottomCreateFileNameEdit: EditText,
@@ -1693,6 +1912,13 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                     appBarBinding.breadcrumbLayout, contentBinding.contentLayout,
                     contentBinding.progress, contentBinding.errorText, contentBinding.emptyView,
                     contentBinding.swipeRefreshLayout, contentBinding.recyclerView,
+                    contentBinding.homeScrollView, contentBinding.homeStorageProgress,
+                    contentBinding.homeStoragePercent, contentBinding.homeStorageFree,
+                    contentBinding.homeStorageDetail, contentBinding.homePicturesCard,
+                    contentBinding.homeDocumentsCard, contentBinding.homeMusicCard,
+                    contentBinding.homeDownloadsCard, contentBinding.homeAllFilesButton,
+                    contentBinding.homeStoragePath, contentBinding.homeFolderList,
+                    contentBinding.homeFoldersProgress, contentBinding.homeFoldersEmpty,
                     bottomBarBinding.bottomBarLayout, bottomBarBinding.bottomToolbar,
                     bottomBarBinding.bottomCreateFileNameEdit, speedDialBinding.speedDialView
                 )

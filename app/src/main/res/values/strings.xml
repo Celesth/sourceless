@@ -10,6 +10,19 @@
     <string name="app_name">Sourceless</string>
     <string name="navigation_header_subtitle">File manager</string>
     <string name="about_tagline">A beautifully redesigned file manager</string>
+    <string name="home_title">Files</string>
+    <string name="home_subtitle">Storage and folders at a glance</string>
+    <string name="home_storage_title">Internal storage</string>
+    <string name="home_storage_calculating">Calculating…</string>
+    <string name="home_storage_unavailable">Storage unavailable</string>
+    <string name="home_storage_available_format">%1$s available</string>
+    <string name="home_storage_used_detail_format">%1$s used of %2$s</string>
+    <string name="home_storage_percent_format">%1$d%%</string>
+    <string name="home_storage_percent_unknown">—</string>
+    <string name="home_section_main">Main</string>
+    <string name="home_section_internal_storage">Internal storage</string>
+    <string name="home_all_files">All files</string>
+    <string name="home_folders_empty">No folders</string>
 
     <string name="close">Close</string>
     <string name="copy">Copy</string>
